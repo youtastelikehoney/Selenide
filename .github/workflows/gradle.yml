@@ -14,7 +14,23 @@ jobs:
         with:
           java-version: '11'
           distribution: 'adopt'
-          
+
+
+      
+      - name: Set up JDK 17 for Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configure Gradle to use JDK 17
+        run: |
+          echo "org.gradle.java.home=${{ env.JAVA_HOME }}" >> gradle.properties
+
+
+
+
+      
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Start SUT
